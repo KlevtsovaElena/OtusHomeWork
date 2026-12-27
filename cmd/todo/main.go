@@ -63,9 +63,8 @@ menu:
 		fmt.Println()
 		fmt.Println("Меню:")
 		fmt.Println("  1 - показать все задачи")
-		fmt.Println("  2 - сводка по статусам")
-		fmt.Println("  3 - показать задачи с фильтрацией по статусу")
-		fmt.Println("  4 - выйти")
+		fmt.Println("  2 - показать задачи с фильтрацией по статусу")
+		fmt.Println("  3 - выйти")
 		fmt.Print("Выберите пункт: ")
 
 		if !scanner.Scan() {
@@ -89,29 +88,6 @@ menu:
 			}
 
 		case "2":
-			// статистика
-			newCount := 0
-			inProgressCount := 0
-			completedCount := 0
-
-			for i := range taskCount {
-				switch statuses[i] {
-				case StatusNew:
-					newCount++
-				case StatusInProgress:
-					inProgressCount++
-				case StatusCompleted:
-					completedCount++
-				}
-			}
-
-			fmt.Println()
-			fmt.Println("Сводка по статусам:")
-			fmt.Printf("  %-12s %d\n", StatusNew, newCount)
-			fmt.Printf("  %-12s %d\n", StatusInProgress, inProgressCount)
-			fmt.Printf("  %-12s %d\n", StatusCompleted, completedCount)
-
-		case "3":
 			// показать задачи, отфильтрованные по статусу
 			// ввод пользователем статуса
 			fmt.Println()
@@ -154,7 +130,8 @@ menu:
 				fmt.Printf("  %s\n", StatusCompleted)
 
 			}
-		case "4":
+
+		case "3":
 			// выход из программы
 			fmt.Println("Выход.")
 			break menu
